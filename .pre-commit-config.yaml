@@ -116,7 +116,7 @@ repos:
       # land after it.
       - id: cspell
         name: cspell
-        entry: cspell-cli
+        entry: cspell
         language: system
         types: [text]
         args:
