@@ -137,7 +137,7 @@ repos:
         pass_filenames: false
 
       # Same bar for the Codex agent converter the planning plugin ships: ruff proves it parses, this
-      # proves it still turns every agent in `planning/agents` into TOML Codex can load.
+      # proves it still turns every agent in `planning/agents` into TOML that parses.
       - id: codex-agents-self-check
         name: the planning Codex agent converter self-checks
         entry: python3 planning/scripts/codex_agents.py --self-check

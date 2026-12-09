@@ -1,7 +1,7 @@
 [tools]
 claude = "latest"
 node = "24.19.0"
-# The interpreter `repo-settings-self-check` runs under. Pinned because the hook is `language: system`,
+# The interpreter the self-check hooks run under. Pinned because the hook is `language: system`,
 # so without this the gate borrows whatever python3 a contributor's own config happens to resolve.
 python = "3.14.7"
 "npm:cspell" = "10.7.0"
@@ -50,7 +50,7 @@ description = "Spell-check every tracked file with cspell"
 run = "prek run --all-files cspell"
 
 [tasks."lint:python"]
-description = "Lint and format-check Python, and run the shipped script's self-check"
+description = "Lint and format-check Python, and run the shipped scripts' self-checks"
 run = "prek run --all-files ruff-check ruff-format repo-settings-self-check codex-agents-self-check"
 
 [tasks.lint]

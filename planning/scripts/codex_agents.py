@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # Converts the plugin's Claude Code agents (planning/agents/*.md) into Codex custom-agent TOML, so
 # Codex gets the same agents without a second copy being committed. Standard library only, per ADR 0002.
-# `model` and `tools` are dropped on purpose: they are Claude names (`opus`, `Read`) that Codex rejects
-# on a ChatGPT account, so Codex keeps its own model. `effort` maps to `model_reasoning_effort`.
+# `model` and `tools` are dropped on purpose: `model` holds a Claude alias (`opus`) that a ChatGPT-account
+# Codex rejects, and Codex has no `tools` field, so Codex keeps its own model.
+# `effort` maps to `model_reasoning_effort`.
 import argparse
 import json
 import sys
@@ -66,7 +67,9 @@ def self_check():
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description="Convert Claude Code agent files to Codex custom-agent TOML."
+    )
     parser.add_argument(
         "agents", nargs="?", type=Path, default=AGENTS, help="folder of agent .md files"
     )

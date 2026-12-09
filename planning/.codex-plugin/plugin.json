@@ -1,6 +1,6 @@
 {
   "name": "planning",
-  "version": "0.4.7",
+  "version": "0.4.8",
   "description": "Planning workflows for writing issues, plans and records, executing phases, reviewing work and landing pull requests.",
   "author": {
     "name": "Andrii Melnyk",

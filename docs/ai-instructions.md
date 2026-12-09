@@ -19,11 +19,8 @@ Kebab-case for every directory and file name.
 
 `.agents/plugins/marketplace.json` is the Codex catalog. Its entries point to the same four local plugin
 directories, each of which carries a `.codex-plugin/plugin.json` compatibility manifest referencing the
-existing `skills/` directory. Codex plugins package skills, not agents, so Claude commands become skills. A plugin's agents reach
-Codex as TOML that `planning/scripts/codex_agents.py` generates from `agents/*.md` on each machine
-(`python3 planning/scripts/codex_agents.py --out ~/.codex/agents`); no generated TOML is committed. The
-converter drops `model` and `tools`, which are Claude names Codex rejects, and maps `effort` to
-`model_reasoning_effort`. Documentation plugins
+existing `skills/` directory. Codex plugins package skills, and Claude commands become skills.
+Documentation plugins
 owned by other repositories stay out of this catalog until those repositories provide Codex plugin
 manifests.
 
@@ -68,6 +65,10 @@ another repository is fetched but stays unloaded until `claude plugin install <p
   not ten, and the skill listing's character budget truncates descriptions once too many are live.
 - **A plugin skill answers to `plugin:name`.** The bare name stays the consumer's own copy, so a repo
   whose conventions differ keeps a local skill that wins the short command.
+
+- **Codex gets a plugin's agents by conversion, not by install.** A Codex plugin registers skills only, so
+  a consumer generates the agent TOML from the installed plugin with `python3 <plugin root>/scripts/codex_agents.py
+  --out ~/.codex/agents`, for the plugins that ship that script. No generated TOML is committed.
 
 ## Agents
 
