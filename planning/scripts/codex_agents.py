@@ -38,8 +38,17 @@ def to_toml(text):
 
 def convert(src, out):
     out.mkdir(parents=True, exist_ok=True)
+    # The output folder may hold agents the user wrote, so only what an earlier run recorded is pruned.
+    manifest = out / f".{src.parent.name}-agents"
+    previous = manifest.read_text().split() if manifest.exists() else []
+    written = []
     for path in sorted(src.glob("*.md")):
         (out / f"{path.stem}.toml").write_text(to_toml(path.read_text()))
+        written.append(f"{path.stem}.toml")
+    for name in previous:
+        if name not in written and Path(name).name == name and (out / name).exists():
+            (out / name).unlink()
+    manifest.write_text("".join(f"{name}\n" for name in written))
 
 
 def self_check():
@@ -63,6 +72,19 @@ def self_check():
         for toml in Path(tmp).glob("*.toml"):
             tomllib.loads(toml.read_text())
         assert len(list(Path(tmp).glob("*.toml"))) == len(list(AGENTS.glob("*.md")))
+    with tempfile.TemporaryDirectory() as tmp:
+        agents, out = Path(tmp) / "plug" / "agents", Path(tmp) / "out"
+        agents.mkdir(parents=True)
+        for name in ("a", "b"):
+            (agents / f"{name}.md").write_text(
+                sample.replace("name: x", f"name: {name}")
+            )
+        out.mkdir()
+        (out / "mine.toml").write_text("keep")
+        convert(agents, out)
+        (agents / "b.md").unlink()
+        convert(agents, out)
+        assert sorted(p.name for p in out.glob("*.toml")) == ["a.toml", "mine.toml"]
     print("self-check ok")
 
 

@@ -68,7 +68,9 @@ another repository is fetched but stays unloaded until `claude plugin install <p
 
 - **Codex gets a plugin's agents by conversion, not by install.** A Codex plugin registers skills only, so
   a consumer generates the agent TOML from the installed plugin with `python3 <plugin root>/scripts/codex_agents.py
-  --out ~/.codex/agents`, for the plugins that ship that script. No generated TOML is committed.
+  --out ~/.codex/agents`, for the plugins that ship that script. No generated TOML is committed. The script
+  keeps a dot-file manifest in the output folder and removes only the files it wrote earlier that no agent produces
+  now, so agents a user wrote there stay.
 
 ## Agents
 
