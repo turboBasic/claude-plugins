@@ -51,7 +51,7 @@ run = "prek run --all-files cspell"
 
 [tasks."lint:python"]
 description = "Lint and format-check Python, and run the shipped script's self-check"
-run = "prek run --all-files ruff-check ruff-format repo-settings-self-check"
+run = "prek run --all-files ruff-check ruff-format repo-settings-self-check codex-agents-self-check"
 
 [tasks.lint]
 description = "Run every linter"

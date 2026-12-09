@@ -136,6 +136,15 @@ repos:
         files: ^scaffold/scripts/
         pass_filenames: false
 
+      # Same bar for the Codex agent converter the planning plugin ships: ruff proves it parses, this
+      # proves it still turns every agent in `planning/agents` into TOML Codex can load.
+      - id: codex-agents-self-check
+        name: the planning Codex agent converter self-checks
+        entry: python3 planning/scripts/codex_agents.py --self-check
+        language: system
+        files: ^planning/(scripts|agents)/
+        pass_filenames: false
+
       # `.markdownlint-cli2.jsonc` owns which files and rules apply, so no args are needed here.
       - id: markdownlint-cli2
         name: markdownlint-cli2
