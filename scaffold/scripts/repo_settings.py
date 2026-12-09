@@ -6,6 +6,7 @@ import argparse
 import json
 import subprocess
 import sys
+from typing import Any
 
 # Not read off any repository, and the key a ruleset is matched on: the rulesets that exist across an
 # account are named whatever each was named, so this is the baseline's own ruling.
@@ -34,7 +35,7 @@ BASELINE = {
 DRY = False
 
 
-def gh(path, method="GET", body=None, allow_fail=False):
+def gh(path, method="GET", body=None, allow_fail=False) -> Any:
     # A dry run must reach no write, and this is the only place a request is issued.
     if DRY and method != "GET":
         return {}
@@ -334,7 +335,9 @@ def self_check():
     assert desired_settings(description="x")["description"] == "x"
 
     assert security_settings(public=False) is None
-    assert security_settings(public=True)["secret_scanning"]["status"] == "enabled"
+    public_settings = security_settings(public=True)
+    assert public_settings is not None
+    assert public_settings["secret_scanning"]["status"] == "enabled"
 
     # The second idempotence hazard, alongside ruleset_shape: a fresh repository must read as unmet,
     # a half-enabled one too, and the three extra keys GitHub reports must not re-send the field.
@@ -405,7 +408,7 @@ def self_check():
     assert diff({"homepage": ""}, {"homepage": None}) == {}
     assert diff({"has_wiki": True}, {"has_wiki": False}) == {"has_wiki": (True, False)}
     # Rule order and the ids GitHub adds must not read as drift.
-    live = dict(desired_ruleset(), id=1, node_id="x")
+    live: Any = dict(desired_ruleset(), id=1, node_id="x")
     live["rules"] = list(reversed(live["rules"]))
     assert ruleset_shape(live) == ruleset_shape(desired_ruleset())
     assert ruleset_shape(desired_ruleset(["CI"])) != ruleset_shape(desired_ruleset())

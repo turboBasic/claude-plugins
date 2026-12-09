@@ -5,6 +5,7 @@ node = "24.19.0"
 # so without this the gate borrows whatever python3 a contributor's own config happens to resolve.
 python = "3.14.7"
 "npm:cspell" = "10.7.0"
+"npm:pyright" = "1.1.414"
 "npm:markdownlint-cli2" = "0.23.2"
 prek = "latest"
 taplo = "latest"
@@ -50,8 +51,8 @@ description = "Spell-check every tracked file with cspell"
 run = "prek run --all-files cspell"
 
 [tasks."lint:python"]
-description = "Lint and format-check Python, and run the shipped scripts' self-checks"
-run = "prek run --all-files ruff-check ruff-format repo-settings-self-check codex-agents-self-check"
+description = "Lint, format-check and typecheck Python, and run the shipped scripts' self-checks"
+run = "prek run --all-files ruff-check ruff-format pyright repo-settings-self-check codex-agents-self-check"
 
 [tasks.lint]
 description = "Run every linter"

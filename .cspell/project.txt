@@ -1,20 +1,17 @@
 # Project vocabulary: repository names, tooling and library identifiers.
 # One word per line; case-insensitive unless the entry is capitalised.
-
 # --- Names ---
 Andrii
 Melnyk
 aamelnyk
 turboBasic
 turbobasic
-
 # --- Repositories and hosts ---
 PopulationCircles
 agentlab
 dxc
 popcircles
 sds
-
 # --- Python, for the modern-python skill and scaffold/scripts ---
 boto
 dynaconf
@@ -26,7 +23,6 @@ stdlib
 structlog
 typer
 virtualenv
-
 # --- Tooling ---
 chezmoi
 commitizen
@@ -44,7 +40,6 @@ pyright
 ruff
 taplo
 zinit
-
 # --- VS Code publishers, for .vscode/extensions.json ---
 bierner
 darkriszty
@@ -53,13 +48,11 @@ esbenp
 hverlin
 tamasfe
 yzhang
-
 # --- Go and Terraform identifiers ---
 Errorf
 nolint
 tfstate
 tfvars
-
 # --- Vocabulary ---
 GHAS
 frontmatter
@@ -67,5 +60,6 @@ idempotently
 marketplaces
 misordered
 negotiables
+pythonversion
 rescope
 subdir

@@ -1,6 +1,6 @@
 {
   "name": "scaffold",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Project setup guidance, GitHub repository baselines and a modern Python toolchain.",
   "author": {
     "name": "Andrii Melnyk",

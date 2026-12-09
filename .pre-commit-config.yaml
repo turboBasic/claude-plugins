@@ -126,6 +126,15 @@ repos:
           - --gitignore
           - --files
 
+      # Local and `language: system` for the same reason as taplo: the mise-pinned binary. The version
+      # matches the `python3` 3.7 floor ruff enforces above, so a newer-only construct fails here too.
+      - id: pyright
+        name: pyright
+        entry: pyright --pythonversion 3.7
+        language: system
+        types: [python]
+        files: ^[^/]+/scripts/
+
       # The one check that runs something this repository ships, per ADR 0002. `ruff` proves the
       # script parses; only this proves the payloads it builds are still the intended ones.
       # `files:` keeps it off every run that does not touch the script.
