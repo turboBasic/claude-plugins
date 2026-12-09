@@ -39,7 +39,11 @@ def to_toml(text):
 def convert(src, out):
     out.mkdir(parents=True, exist_ok=True)
     # The output folder may hold agents the user wrote, so only what an earlier run recorded is pruned.
-    manifest = out / f".{src.parent.name}-agents"
+    # Named after the plugin, not its folder: an installed plugin sits in a versioned folder.
+    plugin = json.loads((src.parent / ".claude-plugin" / "plugin.json").read_text())[
+        "name"
+    ]
+    manifest = out / f".{plugin}-agents"
     previous = manifest.read_text().split() if manifest.exists() else []
     written = []
     for path in sorted(src.glob("*.md")):
@@ -75,6 +79,10 @@ def self_check():
     with tempfile.TemporaryDirectory() as tmp:
         agents, out = Path(tmp) / "plug" / "agents", Path(tmp) / "out"
         agents.mkdir(parents=True)
+        (agents.parent / ".claude-plugin").mkdir()
+        (agents.parent / ".claude-plugin" / "plugin.json").write_text(
+            '{"name": "plug"}'
+        )
         for name in ("a", "b"):
             (agents / f"{name}.md").write_text(
                 sample.replace("name: x", f"name: {name}")
